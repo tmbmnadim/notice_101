@@ -1,0 +1,84 @@
+{
+    "app_name": "Notice 101",
+    "notice": "Notice",
+    "notices": {
+        "title": "Notices",
+        "markAllRead": "Mark all read",
+        "unreadCount": {
+            "zero": "No unread",
+            "one": "{} unread",
+            "other": "{} unread"
+        },
+        "filter": {
+            "all": "All",
+            "unread": "Unread",
+            "exams": "Exams",
+            "classes": "Classes",
+            "general": "General"
+        },
+        "category": {
+            "exams": "Exams",
+            "classes": "Classes",
+            "general": "General"
+        },
+        "status": {
+            "new": "New"
+        },
+        "time": {
+            "justNow": "Just now",
+            "minutesAgo": {
+                "one": "{} min ago",
+                "other": "{} min ago"
+            },
+            "hoursAgo": {
+                "one": "{} h ago",
+                "other": "{} h ago"
+            },
+            "yesterday": "Yesterday"
+        },
+        "empty": {
+            "title": "No notices yet",
+            "message": "New notices from your school show up here"
+        },
+        "caughtUp": {
+            "title": "You're all caught up",
+            "message": "There are no unread notices"
+        },
+        "error": {
+            "title": "Couldn't load notices",
+            "message": "Check your connection and try again."
+        },
+        "snackbar": {
+            "markReadFailed": "Couldn't mark as read",
+            "markAllFailed": "Couldn't mark all as read",
+            "refreshFailed": "Couldn't refresh",
+            "markedRead": "Marked as read",
+            "markedUnread": "Marked as unread"
+        },
+        "swipe": {
+            "markRead": "Mark read",
+            "markUnread": "Mark unread"
+        },
+        "attachment": {
+            "open": "Open attachment"
+        },
+        "a11y": {
+            "unread": "Unread",
+            "saving": "Saving",
+            "expanded": "Expanded",
+            "collapsed": "Collapsed",
+            "expandHint": "Expand",
+            "collapseHint": "Collapse",
+            "loading": "Loading notices"
+        }
+    },
+    "common": {
+        "retry": "Retry",
+        "undo": "Undo"
+    },
+    "debug": {
+        "title": "Debug tools",
+        "failNextLoad": "Fail next load",
+        "failNextSave": "Fail next save"
+    }
+}

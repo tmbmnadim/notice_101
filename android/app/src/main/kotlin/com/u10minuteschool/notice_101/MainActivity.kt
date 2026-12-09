@@ -1,0 +1,5 @@
+package com.u10minuteschool.notice_101
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
