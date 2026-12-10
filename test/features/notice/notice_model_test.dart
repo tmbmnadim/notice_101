@@ -1,7 +1,17 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/features/notice/data/models/notice_model.dart';
-import 'package:notice_101/features/notice/data/sources/notice_dummy_data.dart';
 import 'package:notice_101/features/notice/domain/entities/notice_category.dart';
+
+/// The notices in the app's mock API asset.
+List<Map<String, dynamic>> _assetNotices() {
+  final decoded =
+      jsonDecode(File('assets/notices.json').readAsStringSync())
+          as Map<String, dynamic>;
+  return (decoded['notices'] as List).cast<Map<String, dynamic>>();
+}
 
 void main() {
   test('parses snake_case JSON with a UTC ISO published_at', () {
@@ -25,14 +35,14 @@ void main() {
 
   test('unknown category falls back to general', () {
     final model = NoticeModel.fromJson({
-      ...NoticeDummyData.json().first,
+      ..._assetNotices().first,
       'category': 'something_new',
     });
     expect(model.category, NoticeCategory.general);
   });
 
   test('entity round trip and language helpers', () {
-    final notices = NoticeDummyData.notices();
+    final notices = _assetNotices().map(NoticeModel.fromJson).toList();
     expect(notices, hasLength(5));
 
     final entity = notices.first.toEntity();

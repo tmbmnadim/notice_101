@@ -24,6 +24,7 @@ dependencies:
   google_fonts: ^9.0.0
   shared_preferences: ^2.5.6
   skeletonizer: ^3.0.0
+  equatable: ^3.0.0
 
 dev_dependencies:
   flutter_test:

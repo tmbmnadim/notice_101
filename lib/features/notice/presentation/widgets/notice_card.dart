@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/constant/notice_icons_per_category.dart';
 import 'package:notice_101/core/l10n/locale_keys.g.dart';
 import 'package:notice_101/core/theme/theme_context_x.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class NoticeCard extends StatelessWidget {
   final String category;
