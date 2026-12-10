@@ -18,7 +18,7 @@
             "body_en": "Classes will be off on Monday for the national holiday.",
             "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
             "published_at": "2025-03-08T11:59:59Z",
-            "is_read": true
+            "is_read": false
         },
         {
             "id": "n_003",
@@ -38,7 +38,7 @@
             "body_en": "Update the app to get the latest fixes and features.",
             "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
             "published_at": "2025-03-08T17:30:00Z",
-            "is_read": true
+            "is_read": false
         },
         {
             "id": "n_005",
@@ -48,7 +48,77 @@
             "body_en": "Yesterday's English class recording is now available.",
             "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
             "published_at": "2025-03-08T19:00:00Z",
-            "is_read": true
+            "is_read": false
+        },
+        {
+            "id": "n_006",
+            "category": "classes",
+            "title_en": "Science workshop registration",
+            "title_bn": "বিজ্ঞান কর্মশালার নিবন্ধন",
+            "body_en": "Registration closes Friday at 6 PM.",
+            "body_bn": "শুক্রবার সন্ধ্যা ৬টায় নিবন্ধন শেষ হবে।",
+            "published_at": "2025-03-09T09:00:00Z",
+            "is_read": false
+        },
+        {
+            "id": "n_007",
+            "category": "exams",
+            "title_en": "Practice quiz available",
+            "title_bn": "অনুশীলনী কুইজ চালু হয়েছে",
+            "body_en": "Complete the Bangla practice quiz before the next class.",
+            "body_bn": "পরের ক্লাসের আগে বাংলা অনুশীলনী কুইজটি সম্পন্ন করো।",
+            "published_at": "2025-03-09T10:15:00Z",
+            "is_read": false
+        },
+        {
+            "id": "n_008",
+            "category": "general",
+            "title_en": "Support hours updated",
+            "title_bn": "সহায়তা দেওয়ার সময় পরিবর্তন",
+            "body_en": "Student support is available from 9 AM to 6 PM on weekdays.",
+            "body_bn": "কর্মদিবসে সকাল ৯টা থেকে সন্ধ্যা ৬টা পর্যন্ত শিক্ষার্থী সহায়তা পাওয়া যাবে।",
+            "published_at": "2025-03-09T11:30:00Z",
+            "is_read": false
+        },
+        {
+            "id": "n_009",
+            "category": "classes",
+            "title_en": "Extra revision class",
+            "title_bn": "অতিরিক্ত পুনরালোচনা ক্লাস",
+            "body_en": "Join the Physics revision class on Thursday at 7 PM.",
+            "body_bn": "বৃহস্পতিবার সন্ধ্যা ৭টায় পদার্থবিজ্ঞানের পুনরালোচনা ক্লাসে যোগ দাও।",
+            "published_at": "2025-03-09T13:00:00Z",
+            "is_read": false
+        },
+        {
+            "id": "n_010",
+            "category": "exams",
+            "title_en": "Exam seating plan published",
+            "title_bn": "পরীক্ষার আসনবিন্যাস প্রকাশিত",
+            "body_en": "Check your room and seat number before Saturday’s exam.",
+            "body_bn": "শনিবারের পরীক্ষার আগে তোমার কক্ষ ও আসন নম্বর দেখে নাও।",
+            "published_at": "2025-03-09T14:20:00Z",
+            "is_read": false
+        },
+        {
+            "id": "n_011",
+            "category": "general",
+            "title_en": "Student feedback survey",
+            "title_bn": "শিক্ষার্থীদের মতামত জরিপ",
+            "body_en": "Share your feedback about this term by Sunday.",
+            "body_bn": "রবিবারের মধ্যে এই শিক্ষাবর্ষের পর্ব নিয়ে তোমার মতামত জানাও।",
+            "published_at": "2025-03-09T15:10:00Z",
+            "is_read": false
+        },
+        {
+            "id": "n_012",
+            "category": "classes",
+            "title_en": "History assignment deadline",
+            "title_bn": "ইতিহাসের অ্যাসাইনমেন্ট জমার শেষ সময়",
+            "body_en": "Submit your History assignment by Tuesday at 8 PM.",
+            "body_bn": "মঙ্গলবার রাত ৮টার মধ্যে ইতিহাসের অ্যাসাইনমেন্ট জমা দাও।",
+            "published_at": "2025-03-09T16:40:00Z",
+            "is_read": false
         }
     ]
 }

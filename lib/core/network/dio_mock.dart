@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +12,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
     final decoded = jsonDecode(
       await rootBundle.loadString('assets/notices.json'),
     );
-    log('After Notice Load', name: 'DEBUG');
     final rawNotices = decoded is List ? decoded : (decoded as Map)['notices'];
     _notices = (rawNotices as List)
         .map((notice) => Map<String, dynamic>.from(notice as Map))
@@ -37,8 +35,7 @@ class MockNoticeAdapter implements HttpClientAdapter {
     Stream<Uint8List>? body,
     Future<void>? cancel,
   ) async {
-    await Future.delayed(const Duration(seconds: 1));
-    log('After Delay', name: 'DEBUG');
+    await Future.delayed(const Duration(seconds: 5));
 
     if (options.method == 'GET' && options.path == '/notices') {
       final notices = await _loadNotices();
@@ -63,13 +60,11 @@ class MockNoticeAdapter implements HttpClientAdapter {
               .toList();
       }
 
-      log('Before JSON Response', name: 'DEBUG');
       return _jsonResponse({
         'server_time': DateTime.now().toUtc().toIso8601String(),
         'notices': filteredNotices,
       }, 200);
     }
-    log('After Notice Fetch', name: 'DEBUG');
 
     if (options.method == 'POST' && options.path == '/notices/read-all') {
       final notices = await _loadNotices();
@@ -80,7 +75,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
           updated++;
         }
       }
-      log('Is Notices Empty: ${_notices?.isEmpty}', name: 'DEBUG');
       return _jsonResponse({'updated': updated}, 200);
     }
 

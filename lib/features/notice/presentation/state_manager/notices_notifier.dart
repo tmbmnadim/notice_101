@@ -13,6 +13,8 @@ class NoticesNotifier extends _$NoticesNotifier {
   /// ignored until the first one finishes.
   final Set<String> _pendingIds = {};
   bool _markingAll = false;
+  bool _failNextLoad = false;
+  bool _failNextSave = false;
 
   /// Starts loading as soon as the provider is first read, which is when the
   /// screen opens at app start. The microtask lets [build] return before
@@ -23,11 +25,23 @@ class NoticesNotifier extends _$NoticesNotifier {
     return const NoticesLoading();
   }
 
+  void setFailNextLoad(bool value) {
+    _failNextLoad = value;
+  }
+
+  void setFailNextSave(bool value) {
+    _failNextSave = value;
+  }
+
   /// Loads the list and shows the loading state while it waits. Call this when
   /// the screen opens and for the error state's Retry.
   Future<void> loadNotices({NoticeFilter filter = NoticeFilter.all}) async {
     state = const NoticesLoading();
     try {
+      if (_failNextLoad) {
+        _failNextLoad = false;
+        throw NoticeException(NoticeFailure.network);
+      }
       state = NoticesLoaded(
         await ref.read(getNoticesUseCaseProvider)(filter: filter),
       );
@@ -41,11 +55,15 @@ class NoticesNotifier extends _$NoticesNotifier {
   /// a snackbar with Retry. When there is no list yet, this is a normal
   /// [loadNotices].
   Future<bool> refresh({NoticeFilter filter = NoticeFilter.all}) async {
-    if (state is! NoticesLoaded) {
-      await loadNotices(filter: filter);
-      return state is NoticesLoaded;
-    }
     try {
+      if (_failNextLoad) {
+        _failNextLoad = false;
+        throw NoticeException(NoticeFailure.network);
+      }
+      if (state is! NoticesLoaded) {
+        await loadNotices(filter: filter);
+        return state is NoticesLoaded;
+      }
       state = NoticesLoaded(
         await ref.read(getNoticesUseCaseProvider)(filter: filter),
       );
@@ -72,6 +90,10 @@ class NoticesNotifier extends _$NoticesNotifier {
     _pendingIds.add(noticeId);
     _setRead({noticeId}, true);
     try {
+      if (_failNextSave) {
+        _failNextSave = false;
+        throw NoticeException(NoticeFailure.network);
+      }
       await ref.read(markNoticeAsReadUseCaseProvider)(noticeId);
       return true;
     } on NoticeException {

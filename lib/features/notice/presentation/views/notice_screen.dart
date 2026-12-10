@@ -49,6 +49,30 @@ class NoticeScreen extends ConsumerWidget {
             ),
           ),
           PopupMenuButton(
+            icon: Icon(Icons.bug_report, color: context.colors.onSurface),
+            itemBuilder: (context) {
+              return [
+                PopupMenuItem(
+                  value: 'failNextLoad',
+                  enabled: true,
+                  child: Text(LocaleKeys.debug_failNextLoad.tr()),
+                ),
+                PopupMenuItem(
+                  value: 'failNextSave',
+                  enabled: true,
+                  child: Text(LocaleKeys.debug_failNextSave.tr()),
+                ),
+              ];
+            },
+            onSelected: (value) {
+              if (value == 'failNextLoad') {
+                ref.read(noticesProvider.notifier).setFailNextLoad(true);
+              } else if (value == 'failNextSave') {
+                ref.read(noticesProvider.notifier).setFailNextSave(true);
+              }
+            },
+          ),
+          PopupMenuButton(
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
