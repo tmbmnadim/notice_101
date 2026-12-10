@@ -120,6 +120,10 @@ class NoticesNotifier extends _$NoticesNotifier {
     _markingAll = true;
     _setRead(unreadIds, true);
     try {
+      if (_failNextSave) {
+        _failNextSave = false;
+        throw NoticeException(NoticeFailure.network);
+      }
       await ref.read(markAllNoticesAsReadUseCaseProvider)();
       return true;
     } on NoticeException {
