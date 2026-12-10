@@ -3,43 +3,42 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/l10n/locale_keys.g.dart';
 import 'package:notice_101/core/theme/theme_context_x.dart';
 
+/// Centered message for a list with nothing to show. Meant to fill the
+/// remaining space of a scroll view (`SliverFillRemaining`), so pull to
+/// refresh still works. Defaults to the "No notices yet" view.
 class EmptyNotices extends StatelessWidget {
-  final EdgeInsets viewPadding;
-  const EmptyNotices({super.key, required this.viewPadding});
+  final String? title;
+  final String? message;
+  final IconData icon;
+
+  const EmptyNotices({
+    super.key,
+    this.title,
+    this.message,
+    this.icon = Icons.notifications,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height:
-          MediaQuery.sizeOf(context).height -
-          kToolbarHeight -
-          viewPadding.top -
-          viewPadding.bottom -
-          context.spacing.lg * 2,
+    return Center(
       child: Column(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           CircleAvatar(
             backgroundColor: context.colors.onSurface,
             radius: 56,
-            child: Icon(
-              Icons.notifications,
-              size: 56,
-              color: context.colors.surface,
-            ),
+            child: Icon(icon, size: 56, color: context.colors.surface),
           ),
-          SizedBox(
-            height: context.spacing.md,
-            width: MediaQuery.of(context).size.width,
-          ),
+          SizedBox(height: context.spacing.md),
           Text(
-            LocaleKeys.notices_empty_title.tr(),
+            title ?? LocaleKeys.notices_empty_title.tr(),
             style: context.textStyles.titleMedium,
+            textAlign: TextAlign.center,
           ),
           Text(
-            LocaleKeys.notices_empty_message.tr(),
+            message ?? LocaleKeys.notices_empty_message.tr(),
             style: context.textStyles.bodyLarge,
+            textAlign: TextAlign.center,
           ),
         ],
       ),

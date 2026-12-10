@@ -3,22 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/l10n/locale_keys.g.dart';
 import 'package:notice_101/core/theme/theme_context_x.dart';
 
+/// Centered "couldn't load" message with a Retry button. Meant to fill the
+/// remaining space of a scroll view (`SliverFillRemaining`).
 class ErrorLoadingNotices extends StatelessWidget {
-  final EdgeInsets viewPadding;
-  const ErrorLoadingNotices({super.key, required this.viewPadding});
+  final VoidCallback onRetry;
+  const ErrorLoadingNotices({super.key, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height:
-          MediaQuery.of(context).size.height -
-          kToolbarHeight -
-          viewPadding.top -
-          viewPadding.bottom -
-          context.spacing.lg * 2,
+    return Center(
       child: Column(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           CircleAvatar(
             backgroundColor: context.colors.onSurface,
@@ -29,20 +24,20 @@ class ErrorLoadingNotices extends StatelessWidget {
               color: context.colors.surface,
             ),
           ),
-          SizedBox(
-            height: context.spacing.md,
-            width: MediaQuery.of(context).size.width,
-          ),
+          SizedBox(height: context.spacing.md),
           Text(
             LocaleKeys.notices_error_title.tr(),
             style: context.textStyles.titleMedium,
+            textAlign: TextAlign.center,
           ),
           Text(
             LocaleKeys.notices_error_message.tr(),
             style: context.textStyles.bodyLarge,
+            textAlign: TextAlign.center,
           ),
+          SizedBox(height: context.spacing.md),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onRetry,
             style: ElevatedButton.styleFrom(
               backgroundColor: context.colors.primary,
               foregroundColor: context.colors.onPrimary,

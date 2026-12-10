@@ -13,6 +13,9 @@ class NoticeCard extends StatelessWidget {
   final bool isRead;
   final bool isLoading;
 
+  /// Called each time the card is opened (expanded).
+  final VoidCallback? onOpened;
+
   const NoticeCard({
     super.key,
     required this.category,
@@ -22,6 +25,7 @@ class NoticeCard extends StatelessWidget {
     required this.details,
     required this.isRead,
     this.isLoading = false,
+    this.onOpened,
   });
 
   @override
@@ -68,6 +72,9 @@ class NoticeCard extends StatelessWidget {
     return Card(
       elevation: isRead ? 0 : null,
       child: ExpansionTile(
+        onExpansionChanged: (expanded) {
+          if (expanded) onOpened?.call();
+        },
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(context.spacing.md),
         ),

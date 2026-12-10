@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:notice_101/core/network/dio_mock.dart' as mock;
+import 'package:notice_101/core/network/logging_interceptor.dart';
 import 'package:notice_101/features/notice/data/repositories/notice_repository_impl.dart';
 import 'package:notice_101/features/notice/data/sources/notice_source.dart';
 import 'package:notice_101/features/notice/data/sources/notices_local_source.dart';
@@ -7,6 +9,12 @@ import 'package:notice_101/features/notice/domain/repositories/notice_repository
 import 'package:notice_101/features/notice/domain/usecases/get_notices_usecase.dart';
 import 'package:notice_101/features/notice/domain/usecases/mark_all_notices_as_read_usecase.dart';
 import 'package:notice_101/features/notice/domain/usecases/mark_notice_as_read_usecase.dart';
+import 'package:notice_101/features/settings/data/repositories/settings_repository_impl.dart';
+import 'package:notice_101/features/settings/data/sources/local_settings_source.dart';
+import 'package:notice_101/features/settings/domain/repositories/settings_repository.dart';
+import 'package:notice_101/features/settings/domain/usecases/get_settings_usecase.dart';
+import 'package:notice_101/features/settings/domain/usecases/set_locale_usecase.dart';
+import 'package:notice_101/features/settings/domain/usecases/set_theme_mode_usecase.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,7 +36,10 @@ SharedPreferences sharedPreferences(Ref ref) =>
 
 /// The Dio client wired to the mock API.
 @Riverpod(keepAlive: true)
-Dio dioClient(Ref ref) => mock.dio;
+Dio dioClient(Ref ref) {
+  mock.dio.interceptors.add(LoggingInterceptor());
+  return mock.dio;
+}
 
 @Riverpod(keepAlive: true)
 NoticeDummyDataSource noticeRemoteSource(Ref ref) =>
@@ -55,3 +66,23 @@ MarkNoticeAsReadUseCase markNoticeAsReadUseCase(Ref ref) =>
 @Riverpod(keepAlive: true)
 MarkAllNoticesAsReadUseCase markAllNoticesAsReadUseCase(Ref ref) =>
     MarkAllNoticesAsReadUseCase(ref.watch(noticeRepositoryProvider));
+
+final localSettingsSourceProvider = Provider<LocalSettingsSource>(
+  (ref) => LocalSettingsSource(ref.watch(sharedPreferencesProvider)),
+);
+
+final settingsRepositoryProvider = Provider<SettingsRepository>(
+  (ref) => SettingsRepositoryImpl(ref.watch(localSettingsSourceProvider)),
+);
+
+final getSettingsUseCaseProvider = Provider<GetSettingsUseCase>(
+  (ref) => GetSettingsUseCase(ref.watch(settingsRepositoryProvider)),
+);
+
+final setThemeModeUseCaseProvider = Provider<SetThemeModeUseCase>(
+  (ref) => SetThemeModeUseCase(ref.watch(settingsRepositoryProvider)),
+);
+
+final setLocaleUseCaseProvider = Provider<SetLocaleUseCase>(
+  (ref) => SetLocaleUseCase(ref.watch(settingsRepositoryProvider)),
+);

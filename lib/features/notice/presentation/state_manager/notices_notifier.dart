@@ -14,8 +14,14 @@ class NoticesNotifier extends _$NoticesNotifier {
   final Set<String> _pendingIds = {};
   bool _markingAll = false;
 
+  /// Starts loading as soon as the provider is first read, which is when the
+  /// screen opens at app start. The microtask lets [build] return before
+  /// [loadNotices] sets the state.
   @override
-  NoticesState build() => const NoticesInitial();
+  NoticesState build() {
+    Future.microtask(loadNotices);
+    return const NoticesLoading();
+  }
 
   /// Loads the list and shows the loading state while it waits. Call this when
   /// the screen opens and for the error state's Retry.

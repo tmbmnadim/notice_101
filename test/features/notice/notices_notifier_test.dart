@@ -33,6 +33,9 @@ class _FakeRepository implements NoticeRepository {
   /// Notices whose save fails even when [failWith] is null.
   final Set<String> failIds = {};
 
+  /// When set, loading waits for this before finishing.
+  Completer<void>? loadHold;
+
   /// When set, save calls wait for this before finishing.
   Completer<void>? hold;
   final List<String> markedRead = [];
@@ -42,6 +45,7 @@ class _FakeRepository implements NoticeRepository {
   Future<List<Notice>> getNotices({
     NoticeFilter filter = NoticeFilter.all,
   }) async {
+    await loadHold?.future;
     if (failWith != null) throw NoticeException(failWith!);
     return notices;
   }
@@ -65,20 +69,27 @@ class _FakeRepository implements NoticeRepository {
   }
 }
 
-({ProviderContainer container, _FakeRepository repo, NoticesNotifier notifier})
-_setUp() {
+Future<
+  ({
+    ProviderContainer container,
+    _FakeRepository repo,
+    NoticesNotifier notifier,
+  })
+>
+_setUp({void Function(_FakeRepository repo)? configure}) async {
   final repo = _FakeRepository();
+  configure?.call(repo);
   final container = ProviderContainer(
     overrides: [noticeRepositoryProvider.overrideWithValue(repo)],
   );
   addTearDown(container.dispose);
   // Keep the provider alive and give the test a handle on it.
   container.listen(noticesProvider, (_, _) {});
-  return (
-    container: container,
-    repo: repo,
-    notifier: container.read(noticesProvider.notifier),
-  );
+  final notifier = container.read(noticesProvider.notifier);
+  // The notifier loads by itself when it is first read. Wait for that, so
+  // each test starts from a finished first load.
+  await pumpEventQueue();
+  return (container: container, repo: repo, notifier: notifier);
 }
 
 List<bool> _readFlags(ProviderContainer c) =>
@@ -87,20 +98,38 @@ List<bool> _readFlags(ProviderContainer c) =>
         .toList();
 
 void main() {
-  test('starts initial, then loading, then loaded', () async {
-    final s = _setUp();
-    expect(s.container.read(noticesProvider), const NoticesInitial());
-
-    final future = s.notifier.loadNotices();
+  test('loads by itself when first read, starting in loading', () async {
+    final s = await _setUp(configure: (repo) => repo.loadHold = Completer());
     expect(s.container.read(noticesProvider), const NoticesLoading());
-    await future;
+
+    s.repo.loadHold!.complete();
+    await pumpEventQueue();
 
     expect(s.container.read(noticesProvider), isA<NoticesLoaded>());
     expect(_readFlags(s.container), [false, true, false]);
   });
 
-  test('a failed load becomes an error state with the reason', () async {
-    final s = _setUp();
+  test(
+    'a failed first load is an error state, and Retry loads again',
+    () async {
+      final s = await _setUp(
+        configure: (repo) => repo.failWith = NoticeFailure.network,
+      );
+      expect(
+        s.container.read(noticesProvider),
+        const NoticesError(NoticeFailure.network),
+      );
+
+      s.repo.failWith = null;
+      final retry = s.notifier.loadNotices();
+      expect(s.container.read(noticesProvider), const NoticesLoading());
+      await retry;
+      expect(s.container.read(noticesProvider), isA<NoticesLoaded>());
+    },
+  );
+
+  test('loading again can fail too', () async {
+    final s = await _setUp();
     s.repo.failWith = NoticeFailure.network;
 
     await s.notifier.loadNotices();
@@ -118,7 +147,7 @@ void main() {
 
   group('refresh', () {
     test('keeps the list when refreshing fails', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.failWith = NoticeFailure.server;
 
@@ -129,7 +158,7 @@ void main() {
     });
 
     test('replaces the list on success', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.notices = [_notice('n_9', isRead: false)];
 
@@ -141,7 +170,12 @@ void main() {
     });
 
     test('with no list yet it loads normally', () async {
-      final s = _setUp();
+      final s = await _setUp(
+        configure: (repo) => repo.failWith = NoticeFailure.network,
+      );
+      expect(s.container.read(noticesProvider), isA<NoticesError>());
+
+      s.repo.failWith = null;
       expect(await s.notifier.refresh(), isTrue);
       expect(s.container.read(noticesProvider), isA<NoticesLoaded>());
     });
@@ -149,7 +183,7 @@ void main() {
 
   group('markAsRead', () {
     test('is read on screen before the save finishes', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.hold = Completer<void>();
 
@@ -164,7 +198,7 @@ void main() {
     });
 
     test('rolls back to unread when saving fails', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.failWith = NoticeFailure.server;
 
@@ -181,7 +215,7 @@ void main() {
     });
 
     test('a second tap while saving is ignored', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.hold = Completer<void>();
 
@@ -194,7 +228,7 @@ void main() {
     });
 
     test('an already read notice makes no request', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
 
       expect(await s.notifier.markAsRead('n_2'), isTrue);
@@ -203,7 +237,7 @@ void main() {
     });
 
     test('a failure only undoes its own notice', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.hold = Completer<void>();
       s.repo.failIds.add('n_1');
@@ -221,7 +255,7 @@ void main() {
 
   group('markAllAsRead', () {
     test('marks everything read at once', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.hold = Completer<void>();
 
@@ -233,7 +267,7 @@ void main() {
     });
 
     test('rolls back only the notices it changed', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.failWith = NoticeFailure.server;
 
@@ -245,7 +279,7 @@ void main() {
     });
 
     test('a second tap while saving is ignored', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.hold = Completer<void>();
 
@@ -258,7 +292,7 @@ void main() {
     });
 
     test('nothing unread makes no request', () async {
-      final s = _setUp();
+      final s = await _setUp();
       s.repo.notices = [_notice('n_1', isRead: true)];
       await s.notifier.loadNotices();
 
@@ -267,7 +301,7 @@ void main() {
     });
 
     test('single taps are ignored while marking all', () async {
-      final s = _setUp();
+      final s = await _setUp();
       await s.notifier.loadNotices();
       s.repo.hold = Completer<void>();
 

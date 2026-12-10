@@ -2,7 +2,7 @@
 
 // ignore_for_file: constant_identifier_names
 
-abstract class LocaleKeys {
+abstract class  LocaleKeys {
   static const app_name = 'app_name';
   static const notice = 'notice';
   static const notices_title = 'notices.title';
@@ -34,12 +34,9 @@ abstract class LocaleKeys {
   static const notices_error_title = 'notices.error.title';
   static const notices_error_message = 'notices.error.message';
   static const notices_error = 'notices.error';
-  static const notices_snackbar_markReadFailed =
-      'notices.snackbar.markReadFailed';
-  static const notices_snackbar_markAllFailed =
-      'notices.snackbar.markAllFailed';
-  static const notices_snackbar_refreshFailed =
-      'notices.snackbar.refreshFailed';
+  static const notices_snackbar_markReadFailed = 'notices.snackbar.markReadFailed';
+  static const notices_snackbar_markAllFailed = 'notices.snackbar.markAllFailed';
+  static const notices_snackbar_refreshFailed = 'notices.snackbar.refreshFailed';
   static const notices_snackbar_markedRead = 'notices.snackbar.markedRead';
   static const notices_snackbar_markedUnread = 'notices.snackbar.markedUnread';
   static const notices_snackbar = 'notices.snackbar';
@@ -59,9 +56,15 @@ abstract class LocaleKeys {
   static const notices = 'notices';
   static const common_retry = 'common.retry';
   static const common_undo = 'common.undo';
+  static const common_settingsSaveFailed = 'common.settingsSaveFailed';
   static const common = 'common';
+  static const language_title = 'language.title';
+  static const language_english = 'language.english';
+  static const language_bengali = 'language.bengali';
+  static const language = 'language';
   static const debug_title = 'debug.title';
   static const debug_failNextLoad = 'debug.failNextLoad';
   static const debug_failNextSave = 'debug.failNextSave';
   static const debug = 'debug';
+
 }

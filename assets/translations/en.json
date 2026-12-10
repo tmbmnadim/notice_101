@@ -74,7 +74,13 @@
     },
     "common": {
         "retry": "Retry",
-        "undo": "Undo"
+        "undo": "Undo",
+        "settingsSaveFailed": "Couldn't save settings"
+    },
+    "language": {
+        "title": "Language",
+        "english": "English",
+        "bengali": "Bengali"
     },
     "debug": {
         "title": "Debug tools",
