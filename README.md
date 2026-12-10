@@ -16,7 +16,7 @@ I tried to complete everything and it took a lot of help to fast forward the dev
 
 ## What I Would Do With More Time
 
-With more time, I'd polish the UI and UX. Move the Locale or Theme change to a separate settings screen. Implement device notification service so the user doesn't have to open the app once in a while to know if theres a new notification. Currently the filter uses existing data, but it would be best to load data from server on filter change.
+With more time, I'd polish the UI and UX. Move the Locale or Theme change to a separate settings screen. Implement device notification service so the user doesn't have to open the app once in a while to know if theres a new notification. Currently the filter uses existing data, but it would be best to load data from server on filter change. Another thing is the app currently doesn't check internet. Meaning the app would work even if theres no internet connection. I would implement a network observer which would show a snackbar when internet connection goes off.
 
 ## Screenshots and Screen Recording
 
